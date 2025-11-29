@@ -1,0 +1,1094 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Amazon Demo – Testing Platform</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary: #131921;
+      --primary-dark: #0b1119;
+      --accent: #ff9900;
+      --accent-soft: rgba(255, 153, 0, 0.1);
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --border-soft: #e5e7eb;
+      --text-main: #111827;
+      --text-muted: #6b7280;
+      --radius-lg: 14px;
+      --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top left, #e5ecff, #f3f4f6 40%, #f9fafb);
+      color: var(--text-main);
+    }
+
+    /* ========================= HEADER / NAV ========================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: linear-gradient(90deg, var(--primary-dark), var(--primary));
+      color: white;
+      padding: 12px 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    header h1::before {
+      content: "🧪";
+      font-size: 22px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 14px;
+    }
+
+    nav a {
+      position: relative;
+      color: #e5e7eb;
+      text-decoration: none;
+      font-weight: 500;
+      padding-bottom: 2px;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 0;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    nav a:hover {
+      color: #ffffff;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* ========================= LAYOUT / CONTAINER ========================= */
+    .container {
+      max-width: 1200px;
+      margin: 24px auto 40px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: minmax(0, 2.2fr) minmax(280px, 1.2fr);
+      gap: 22px;
+      align-items: flex-start;
+    }
+
+    .main-column {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .side-column {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      position: sticky;
+      top: 84px;
+    }
+
+    section {
+      background: var(--card);
+      padding: 20px 20px 18px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border-soft);
+    }
+
+    section h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--primary-dark);
+    }
+
+    section h2 span.icon {
+      font-size: 20px;
+    }
+
+    section h3 {
+      margin: 12px 0 6px;
+      font-size: 15px;
+      color: var(--text-main);
+    }
+
+    .section-subtitle {
+      margin: 0 0 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* ========================= FORM ELEMENTS ========================= */
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px 14px;
+    }
+
+    label {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: 9px 10px;
+      margin: 0 0 10px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      font-size: 13px;
+      outline: none;
+      background: #f9fafb;
+      transition: border 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, transform 0.08s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px var(--accent-soft), 0 0 0 3px rgba(37, 99, 235, 0.08);
+      background: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #9ca3af;
+    }
+
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    /* ========================= BUTTONS ========================= */
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: linear-gradient(135deg, var(--accent), #f59e0b);
+      padding: 9px 18px;
+      border: none;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #111827;
+      font-size: 13px;
+      letter-spacing: 0.01em;
+      box-shadow: 0 10px 25px rgba(245, 158, 11, 0.38);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, opacity 0.2s ease, filter 0.2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.02);
+      box-shadow: 0 14px 30px rgba(245, 158, 11, 0.42);
+    }
+
+    button:active {
+      transform: translateY(0);
+      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.35);
+    }
+
+    button.secondary {
+      background: #111827;
+      color: #f9fafb;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.45);
+    }
+
+    /* Status text */
+    .status {
+      font-size: 12px;
+      margin-top: 8px;
+      padding: 6px 9px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f3f4ff;
+      color: #1d4ed8;
+    }
+
+    .status.error {
+      background: #fef2f2;
+      color: #b91c1c;
+    }
+
+    .status.success {
+      background: #ecfdf5;
+      color: #15803d;
+    }
+
+    /* ========================= PRODUCT GRID ========================= */
+    .product-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .search-box-wrap {
+      position: relative;
+      flex: 1;
+    }
+
+    .search-box-wrap input {
+      padding-left: 34px;
+    }
+
+    .search-box-wrap::before {
+      content: "🔍";
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 14px;
+      opacity: 0.7;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+    }
+
+    .product-card {
+      background: linear-gradient(145deg, #ffffff, #f9fafb);
+      border-radius: 12px;
+      padding: 12px 12px 10px;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 12px 25px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border 0.15s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.12);
+      border-color: rgba(37, 99, 235, 0.3);
+    }
+
+    .product-card h4 {
+      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: #111827;
+    }
+
+    .product-price {
+      font-size: 13px;
+      font-weight: 600;
+      color: #16a34a;
+    }
+
+    .product-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .product-actions {
+      margin-top: 6px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    /* ========================= CART ========================= */
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px dashed #e5e7eb;
+      font-size: 13px;
+    }
+
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+
+    .cart-item-name {
+      font-weight: 500;
+    }
+
+    .cart-empty {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .cart-total {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid #e5e7eb;
+      font-size: 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+    }
+
+    /* ========================= REVIEWS ========================= */
+    .review {
+      border-bottom: 1px dashed #e5e7eb;
+      padding: 8px 0;
+      font-size: 13px;
+    }
+
+    .review:last-child {
+      border-bottom: none;
+    }
+
+    .review strong {
+      font-size: 13px;
+    }
+
+    .review em {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .review-rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      margin-bottom: 2px;
+      color: #f59e0b;
+    }
+
+    /* ========================= HELPERS ========================= */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      background: var(--accent-soft);
+      color: #92400e;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 11px;
+    }
+
+    /* ========================= RESPONSIVE ========================= */
+    @media (max-width: 900px) {
+      .container {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .side-column {
+        position: static;
+      }
+
+      header {
+        padding-inline: 18px;
+      }
+
+      nav {
+        gap: 10px;
+        font-size: 13px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+
+      nav {
+        width: 100%;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Amazon Testing Platform</h1>
+    <nav>
+      <a href="#login">Login</a>
+      <a href="#products">Products</a>
+      <a href="#cart">Cart</a>
+      <a href="#account">Account</a>
+      <a href="#reviews">Reviews</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <div class="main-column">
+      <!-- ===================== USER REGISTRATION / LOGIN ===================== -->
+      <section id="login">
+        <h2><span class="icon">🔐</span>User Registration & Login</h2>
+        <p class="section-subtitle">
+          Create a test account and verify login behavior and form handling.
+        </p>
+
+        <h3>Register</h3>
+        <div class="form-row">
+          <div>
+            <label for="regName">Full Name</label>
+            <input id="regName" placeholder="e.g., Rohit Kumar" />
+          </div>
+          <div>
+            <label for="regEmail">Email</label>
+            <input id="regEmail" placeholder="username@gmail.com" />
+          </div>
+          <div>
+            <label for="regPass">Password</label>
+            <input id="regPass" placeholder="Enter a strong password" type="password" />
+          </div>
+          <div>
+            <label for="regPassConfirm">Confirm Password</label>
+            <input id="regPassConfirm" placeholder="Re-enter password" type="password" />
+          </div>
+        </div>
+        <button onclick="registerUser()">Register User</button>
+        <div id="regStatus" class="status" style="display:none;"></div>
+
+        <h3 style="margin-top: 18px;">Login</h3>
+        <div class="form-row">
+          <div>
+            <label for="logEmail">Email</label>
+            <input id="logEmail" placeholder="Registered email" />
+          </div>
+          <div>
+            <label for="logPass">Password</label>
+            <input id="logPass" placeholder="Password" type="password" />
+          </div>
+        </div>
+        <button class="secondary" onclick="loginUser()">Login</button>
+
+        <div id="loginStatus" class="status" style="display:none;"></div>
+      </section>
+
+      <!-- ===================== PRODUCT BROWSING / SEARCH ===================== -->
+      <section id="products">
+        <h2><span class="icon">🛍</span>Product Browsing & Search</h2>
+        <p class="section-subtitle">
+          Filter items in real time and add them to your shopping cart.
+        </p>
+
+        <div class="product-header-row">
+          <div class="search-box-wrap">
+            <input
+              id="searchBox"
+              placeholder="Search products by name..."
+              onkeyup="filterProducts()"
+            />
+          </div>
+          <span class="chip">Demo Catalog</span>
+        </div>
+
+        <!-- Status for product search -->
+        <div id="productStatus" class="status error" style="display:none;"></div>
+
+        <div id="productGrid" class="product-grid"></div>
+      </section>
+
+      <!-- ===================== REVIEWS ===================== -->
+      <section id="reviews">
+        <h2><span class="icon">⭐</span>Product Reviews Module</h2>
+        <p class="section-subtitle">
+          Add simple reviews to simulate basic review workflows.
+        </p>
+
+        <div class="form-row">
+          <div>
+            <label for="revProduct">Product Name</label>
+            <input id="revProduct" placeholder="Product name" />
+          </div>
+          <div>
+            <label for="revUser">Your Name</label>
+            <input id="revUser" placeholder="Your name" />
+          </div>
+          <div>
+            <label for="revRating">Rating (1–5)</label>
+            <input id="revRating" placeholder="4" />
+          </div>
+        </div>
+        <label for="revText">Review Text</label>
+        <textarea
+          id="revText"
+          placeholder="Share your experience with this product..."
+        ></textarea>
+
+        <button onclick="addReview()">Add Review</button>
+
+        <div id="reviewStatus" class="status error" style="display:none;"></div>
+        <div id="reviewList" style="margin-top: 14px;"></div>
+      </section>
+    </div>
+
+    <!-- ========================= RIGHT COLUMN ========================= -->
+    <div class="side-column">
+      <!-- ===================== CART ===================== -->
+      <section id="cart">
+        <h2><span class="icon">🛒</span>Shopping Cart & Checkout</h2>
+        <p class="section-subtitle">
+          Review added items and simulate checkout flows.
+        </p>
+
+        <div id="cartList">
+          <p class="cart-empty">No items in cart yet. Add from the product list.</p>
+        </div>
+
+        <div class="cart-total" id="cartTotal" style="display:none;">
+          <span>Total</span>
+          <span id="cartTotalAmount">₹0</span>
+        </div>
+
+        <button style="margin-top: 10px;" onclick="checkout()">
+          Proceed to Checkout
+        </button>
+
+        <div id="checkoutStatus" class="status" style="display:none;"></div>
+      </section>
+
+      <!-- ===================== PAYMENT ===================== -->
+      <section id="payment">
+        <h2><span class="icon">💳</span>Payment Processing</h2>
+        <p class="section-subtitle">
+          Basic card number and CVV length checks for testing validations.
+        </p>
+
+        <label for="cardNumber">Card Number (16 digits)</label>
+        <input id="cardNumber" placeholder="1111 2222 3333 4444" />
+
+        <label for="cvv">CVV (3 digits)</label>
+        <input id="cvv" placeholder="123" />
+
+        <button onclick="processPayment()">Pay Now</button>
+
+        <div id="paymentStatus" class="status" style="display:none;"></div>
+      </section>
+
+      <!-- ===================== ACCOUNT MANAGEMENT ========================= -->
+      <section id="account">
+        <h2><span class="icon">👤</span>User Account Management</h2>
+        <p class="section-subtitle">
+          Update profile data for the currently logged-in user.
+        </p>
+
+        <label for="accName">Update Name</label>
+        <input id="accName" placeholder="New name" />
+
+        <label for="accEmail">Update Email</label>
+        <input id="accEmail" placeholder="name@gmail or name123@gmail.com" />
+
+        <button onclick="updateAccount()">Update Account</button>
+
+        <div id="accStatus" class="status" style="display:none;"></div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    /* ========================= DEMO DATA ========================= */
+    const products = [
+      { id: 1, name: "Boat Headphones", price: 899 },
+      { id: 2, name: "Samsung Mobile", price: 15999 },
+      { id: 3, name: "USB Cable", price: 199 },
+      { id: 4, name: "Laptop Bag", price: 799 },
+      { id: 5, name: "Apple iWatch", price: 27999 },
+      { id: 6, name: "Apple AirPods", price: 14999 },
+      { id: 7, name: "Sony PS5 Console", price: 49990 }
+    ];
+
+    let cart = [];
+    let reviews = [];
+    let registeredUser = null; // will store { name, email, pass }
+    let loggedUser = null;     // currently logged-in user
+
+    /* ========================= HELPERS ========================= */
+    function showStatus(elId, message, type) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.style.display = "inline-flex";
+      el.textContent = message;
+      el.classList.remove("error", "success");
+      if (type === "error") el.classList.add("error");
+      if (type === "success") el.classList.add("success");
+    }
+
+    /* ========================= VALIDATION FUNCTIONS ========================= */
+
+    // Full Name: 8–16 characters, only letters + spaces
+    // If numbers or special symbols → "number and special symbols are not accpected"
+    function validateFullName(name) {
+      if (!name) {
+        return "Full Name is required.";
+      }
+      if (name.length < 8 || name.length > 16) {
+        return "Full Name must be 8–16 characters.";
+      }
+      if (!/^[A-Za-z ]+$/.test(name)) {
+        return "number and special symbols are not accpected";
+      }
+      return "";
+    }
+
+    // Email validation for REGISTRATION:
+    // - if no '@' → "domain is not mentioned"
+    // - must be like username@gmail.com
+    function validateEmail(email) {
+      if (!email) {
+        return "Email is required.";
+      }
+
+      if (!email.includes("@")) {
+        return "domain is not mentioned";
+      }
+
+      // only usernames with letters/digits, and domain strictly gmail.com
+      const pattern = /^[A-Za-z0-9]+@gmail\.com$/;
+
+      if (!pattern.test(email)) {
+        return "enter email in format username@gmail.com";
+      }
+
+      return "";
+    }
+
+    // Password: 8–16, at least 1 upper, 1 lower, 1 digit, 1 special (@ # $ % & * !), no spaces, must match confirm
+    function validatePassword(password, confirmPassword) {
+      if (!password) {
+        return "Password is required.";
+      }
+
+      if (password.length < 8 || password.length > 16) {
+        return "Password length must be between 8 and 16 characters.";
+      }
+
+      if (/\s/.test(password)) {
+        return "Password must not contain spaces.";
+      }
+
+      if (!/[A-Z]/.test(password)) {
+        return "Password must contain at least one uppercase letter.";
+      }
+
+      if (!/[a-z]/.test(password)) {
+        return "Password must contain at least one lowercase letter.";
+      }
+
+      if (!/[0-9]/.test(password)) {
+        return "Password must contain at least one digit.";
+      }
+
+      if (!/[@#$%&*!]/.test(password)) {
+        return "Password must contain at least one special character (@ # $ % & !).";
+      }
+
+      if (!confirmPassword) {
+        return "Confirm Password is required.";
+      }
+
+      if (password !== confirmPassword) {
+        return "Password and Confirm Password must match.";
+      }
+
+      return "";
+    }
+
+    /* ========================= USER REGISTRATION / LOGIN ========================= */
+    function registerUser() {
+      const name = document.getElementById("regName").value.trim();
+      const email = document.getElementById("regEmail").value.trim();
+      const pass = document.getElementById("regPass").value;
+      const passConfirm = document.getElementById("regPassConfirm").value;
+
+      // Full Name validation
+      const nameError = validateFullName(name);
+      if (nameError) {
+        showStatus("regStatus", nameError, "error");
+        return;
+      }
+
+      // Email validation
+      const emailError = validateEmail(email);
+      if (emailError) {
+        showStatus("regStatus", emailError, "error");
+        return;
+      }
+
+      // Password validation
+      const passError = validatePassword(pass, passConfirm);
+      if (passError) {
+        showStatus("regStatus", passError, "error");
+        return;
+      }
+
+      // ✅ Save registered user data
+      registeredUser = { name, email, pass };
+
+      showStatus("regStatus", "Registration Successful! You can login now.", "success");
+      console.log("Registered user:", registeredUser);
+    }
+
+    function loginUser() {
+      // If no one registered yet
+      if (!registeredUser) {
+        showStatus("loginStatus", "No user found. Please register first.", "error");
+        return;
+      }
+
+      const email = document.getElementById("logEmail").value.trim();
+      const pass = document.getElementById("logPass").value;
+
+      if (!email) {
+        showStatus("loginStatus", "enter the email", "error");
+        return;
+      }
+
+      if (!pass) {
+        showStatus("loginStatus", "enter the password", "error");
+        return;
+      }
+
+      // Credential match
+      if (email === registeredUser.email && pass === registeredUser.pass) {
+        loggedUser = registeredUser;
+        showStatus("loginStatus", "Login Successful!", "success");
+        console.log("Logged in user:", loggedUser);
+      } else {
+        showStatus("loginStatus", "Login Failed! Check email or password.", "error");
+      }
+    }
+
+    /* ========================= PRODUCTS & SEARCH ========================= */
+    function renderProductGrid(list) {
+      let html = "";
+      list.forEach((p) => {
+        html += `
+          <div class="product-card">
+            <h4>${p.name}</h4>
+            <div class="product-meta">Product ID: ${p.id}</div>
+            <div class="product-price">₹${p.price}</div>
+            <div class="product-actions">
+              <button onclick="addToCart(${p.id})">
+                Add to Cart
+              </button>
+            </div>
+          </div>
+        `;
+      });
+      document.getElementById("productGrid").innerHTML = html;
+    }
+
+    function loadProducts() {
+      renderProductGrid(products);
+    }
+
+    function filterProducts() {
+      let key = document.getElementById("searchBox").value.toLowerCase().trim();
+
+      // If search is empty → show all products and hide error
+      if (key === "") {
+        document.getElementById("productStatus").style.display = "none";
+        renderProductGrid(products);
+        return;
+      }
+
+      let result = products.filter((p) =>
+        p.name.toLowerCase().includes(key)
+      );
+
+      if (result.length === 0) {
+        renderProductGrid([]); // clear grid
+        showStatus("productStatus", "the item is not avaliable", "error");
+      } else {
+        document.getElementById("productStatus").style.display = "none";
+        renderProductGrid(result);
+      }
+    }
+
+    /* ========================= CART & CHECKOUT ========================= */
+    function addToCart(id) {
+      const item = products.find((p) => p.id === id);
+      if (!item) return;
+      cart.push(item);
+      updateCart();
+    }
+
+    function updateCart() {
+      const cartListEl = document.getElementById("cartList");
+      const cartTotalEl = document.getElementById("cartTotal");
+      const cartTotalAmountEl = document.getElementById("cartTotalAmount");
+
+      if (cart.length === 0) {
+        cartListEl.innerHTML =
+          '<p class="cart-empty">No items in cart yet. Add from the product list.</p>';
+        cartTotalEl.style.display = "none";
+        return;
+      }
+
+      let html = "";
+      let total = 0;
+
+      cart.forEach((c) => {
+        total += c.price;
+        html += `
+          <div class="cart-item">
+            <span class="cart-item-name">${c.name}</span>
+            <span>₹${c.price}</span>
+          </div>
+        `;
+      });
+
+      cartListEl.innerHTML = html;
+      cartTotalEl.style.display = "flex";
+      cartTotalAmountEl.textContent = "₹" + total;
+    }
+
+    function checkout() {
+      if (cart.length === 0) {
+        showStatus("checkoutStatus", "Cart is empty!", "error");
+        return;
+      }
+      showStatus("checkoutStatus", "Proceed to payment →", "success");
+    }
+
+    /* ========================= PAYMENT ========================= */
+    function processPayment() {
+      const rawCard = document.getElementById("cardNumber").value;
+      const rawCvv = document.getElementById("cvv").value;
+
+      const card = rawCard.replace(/\s+/g, ""); // remove spaces
+
+      // Empty checks
+      if (!rawCard.trim()) {
+        showStatus("paymentStatus", "card number not entered ", "error");
+        return;
+      }
+
+      if (!rawCvv.trim()) {
+        showStatus("paymentStatus", "cvv number is not entered", "error");
+        return;
+      }
+
+      // Card number: digits + optional spaces only
+      if (!/^[0-9\s]+$/.test(rawCard)) {
+        showStatus("paymentStatus", "special symols and characters are not vaild", "error");
+        return;
+      }
+
+      // CVV: digits only
+      if (!/^[0-9]+$/.test(rawCvv)) {
+        showStatus("paymentStatus", "special symols and characters are not vaild", "error");
+        return;
+      }
+
+      // Length checks
+      if (card.length !== 16 || rawCvv.length !== 3) {
+        showStatus("paymentStatus", "Payment Failed! Check card details.", "error");
+        return;
+      }
+
+      // If all validations pass
+      showStatus("paymentStatus", "Payment Successful!", "success");
+    }
+
+    /* ========================= ACCOUNT MANAGEMENT ========================= */
+    function updateAccount() {
+      let name = document.getElementById("accName").value.trim();
+      let email = document.getElementById("accEmail").value.trim();
+
+      if (!loggedUser) {
+        showStatus("accStatus", "Login required to update account!", "error");
+        return;
+      }
+
+      if (!name && !email) {
+        showStatus("accStatus", "Enter name or email to update.", "error");
+        return;
+      }
+
+      // Validate name if entered: 8–16 chars, only letters + spaces
+      if (name) {
+        if (name.length < 8 || name.length > 16) {
+          showStatus("accStatus", "Name must be 8–16 characters.", "error");
+          return;
+        }
+        if (!/^[A-Za-z ]+$/.test(name)) {
+          showStatus("accStatus", "numbers or special symbols are not valid", "error");
+          return;
+        }
+      }
+
+      // Validate email if entered: format name@gmail or name123@gmail.com
+      if (email) {
+        if (!email.includes("@")) {
+          showStatus("accStatus", "domain is not mentioned", "error");
+          return;
+        }
+
+        // Pattern: letters/digits before @, then @gmail or @gmail.com
+        const gmailPattern = /^[A-Za-z0-9]+@gmail(\.com)?$/;
+
+        if (!gmailPattern.test(email)) {
+          showStatus("accStatus", "enter email in format name@gmail or name123@gmail.com", "error");
+          return;
+        }
+      }
+
+      if (name) loggedUser.name = name;
+      if (email) loggedUser.email = email;
+
+      showStatus("accStatus", "Account Updated Successfully!", "success");
+    }
+
+    /* ========================= REVIEWS ========================= */
+    function addReview() {
+      const p = document.getElementById("revProduct").value.trim();
+      const u = document.getElementById("revUser").value.trim();
+      const ratingValue = document.getElementById("revRating").value.trim();
+      const r = parseInt(ratingValue, 10);
+      const t = document.getElementById("revText").value.trim();
+
+      // Must be registered to add review
+      if (!registeredUser) {
+        showStatus("reviewStatus", "Please register before adding review.", "error");
+        return;
+      }
+
+      // Product name validations
+      if (!p) {
+        showStatus("reviewStatus", "product name  not entered ", "error");
+        return;
+      }
+
+      // No special symbols in product name (allow letters, digits, spaces)
+      if (/[^A-Za-z0-9 ]/.test(p)) {
+        showStatus("reviewStatus", "special symbols are valid in product name", "error");
+        return;
+      }
+
+      // Check if product exists in product list (case-insensitive)
+      const productMatch = products.find(
+        (prod) => prod.name.toLowerCase() === p.toLowerCase()
+      );
+      if (!productMatch) {
+        showStatus("reviewStatus", "this item not in the product list", "error");
+        return;
+      }
+
+      // Name validations
+      if (!u) {
+        showStatus("reviewStatus", "name is not entered", "error");
+        return;
+      }
+
+      if (u !== registeredUser.name) {
+        showStatus("reviewStatus", "name must match the registration name", "error");
+        return;
+      }
+
+      // Rating validations
+      if (!ratingValue) {
+        showStatus("reviewStatus", "rating is not entered", "error");
+        return;
+      }
+
+      if (isNaN(r) || r < 1 || r > 5) {
+        showStatus("reviewStatus", "rating must be between 1 and 5", "error");
+        return;
+      }
+
+      // Review text validation
+      if (!t) {
+        showStatus("reviewStatus", "review text is not entered", "error");
+        return;
+      }
+
+      // If all validations pass → save review
+      let obj = {
+        id: Date.now(),
+        product: productMatch.name, // use name from product list
+        user: u,
+        rating: r,
+        text: t
+      };
+      reviews.push(obj);
+      displayReviews();
+
+      // Clear fields
+      document.getElementById("revProduct").value = "";
+      document.getElementById("revUser").value = "";
+      document.getElementById("revRating").value = "";
+      document.getElementById("revText").value = "";
+
+      // Show success message
+      showStatus("reviewStatus", "Review added successfully", "success");
+    }
+
+    function displayReviews() {
+      let html = "";
+      reviews.forEach((r) => {
+        html += `
+          <div class="review">
+            <div class="review-rating">⭐ ${r.rating}/5</div>
+            <strong>${r.product}</strong><br />
+            <em>${r.user}</em><br />
+            ${r.text}
+          </div>
+        `;
+      });
+      document.getElementById("reviewList").innerHTML =
+        html || '<p class="muted">No reviews yet.</p>';
+    }
+
+    /* Initial load */
+    loadProducts();
+  </script>
+</body>
+</html>
